@@ -60,4 +60,14 @@ for i, model in enumerate(models, start=1):
     try:
         dsets = model_cat.to_dataset_dict(
             prefer_streaming=False,
-"esgf-intake.py" 73L, 1583B                                                                                                                                                             1,20          Top
+            quiet=False,
+        )
+
+        print(f"Finished {model}")
+        print("Datasets:")
+        for key in dsets:
+            print(" ", key)
+
+    except Exception as exc:
+        print(f"FAILED for model {model}: {exc}")
+        continue                                                                                                                                                            1,20          Top
